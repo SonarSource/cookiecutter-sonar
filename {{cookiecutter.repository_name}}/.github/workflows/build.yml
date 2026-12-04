@@ -27,7 +27,8 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
       # SECURITY BEST PRACTICES:
-      # - Pin all external actions to specific SHA commits (not tags) for security
+      # - Pin third-party actions to specific SHA commits (not tags) for security
+      # - Reference SonarSource actions by their major version branch (for example @v2), never by a SHA or a tag
       # - All secrets MUST come from Vault using SonarSource/vault-action-wrapper
       # - Never use GitHub Secrets for sensitive data
 

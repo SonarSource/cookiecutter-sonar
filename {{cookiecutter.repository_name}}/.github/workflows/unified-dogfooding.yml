@@ -46,7 +46,7 @@ jobs:
           run-shadow-scans: true
 
       - name: Run IRIS Analysis
-        uses: SonarSource/unified-dogfooding-actions/run-iris@master
+        uses: SonarSource/unified-dogfooding-actions/run-iris@v1
         with:
           # TODO: Replace these placeholders with your actual project keys and platforms
           primary_project_key: "YOUR-PROJECT-KEY"
