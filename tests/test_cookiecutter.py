@@ -1,5 +1,7 @@
 import pathlib
 
+import pytest
+
 def test_defaults(cookies):
     result = cookies.bake()
 
@@ -85,6 +87,17 @@ def test_internal_repository_does_not_include_notice(cookies):
 
     assert result.exit_code == 0
     assert not result.project_path.joinpath('NOTICE.txt').exists()
+
+@pytest.mark.parametrize("visibility, expected", [("public", True), ("private", False), ("internal", False)])
+def test_agents_md_warns_only_in_public_repository(cookies, visibility, expected):
+    result = cookies.bake(extra_context={"repository_visibility": visibility})
+
+    assert result.exit_code == 0
+    agents_md = result.project_path.joinpath('AGENTS.md').read_text()
+    assert ("## This repository is public" in agents_md) is expected
+    assert "\n\n## Scope\n" in agents_md
+    assert "\n\n\n" not in agents_md
+    assert len(agents_md.splitlines()) <= 150
 
 def test_github_actions_cloudchecks(cookies):
     result = cookies.bake(extra_context={
