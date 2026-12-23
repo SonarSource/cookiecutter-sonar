@@ -6,6 +6,7 @@ This file is an index, not a manual: keep it under 150 lines and read only the d
 Replace every `TODO(fill in)` with substance or a link; a placeholder counts as missing.
 
 {% if cookiecutter.repository_visibility == "public" -%}
+
 ## This repository is public
 
 Anyone can read it, including its git history. That covers code, comments, docs, test data, commit messages and pull requests.
@@ -22,6 +23,7 @@ Then tell the user what you left out and suggest an internal home for it, such a
 Information that is already public, such as documented product features or how to report a vulnerability, is fine.
 
 {% endif -%}
+
 ## Scope
 
 TODO(fill in): what this repository contains and does not contain, and which related repositories a change here can break.
